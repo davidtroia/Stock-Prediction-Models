@@ -5,3 +5,6 @@ realtime-agent/agent.log
 
 # Never commit real credentials. .env.example files are tracked; .env is not.
 .env
+
+# Local trade journal (real trade data, never committed)
+TRADE_JOURNAL.csv

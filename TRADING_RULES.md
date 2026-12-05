@@ -85,7 +85,7 @@ For names outside the core list that are moving on big news:
 - Share positions use the same logic: a stop on the underlying (owner's 13% for options, a technical level for shares) set at entry.
 
 ## Owner's own trades
-The owner sometimes trades on their own. Any new open position without a stop gets the same 13% GTC stop-limit. Do not close the owner's positions otherwise unless a rule above says so.
+The owner sometimes trades on their own. Do NOT place stops, exits or any other orders on the owner's positions unless the owner asks. A resting sell-to-close order locks the contract and blocks the owner from selling it (this cost the owner money on 2026-11-30). Report the position and its risk instead. This overrides any scheduled-routine wording that says to add a 13% stop to owner trades.
 
 ## Journal and review
 - Log every trade and every skipped setup in TRADE_JOURNAL.csv (repo root, not committed because it holds real trade data). Columns: trade_id, date, time_in, time_out, underlying, contract, dte, delta, setup_name, regime, news_event, thesis, underlying_entry, underlying_stop, premium_mid_entry, fill_entry, spread_pct, contracts, risk_usd, risk_pct_equity, fill_exit, exit_reason, pnl_usd_net, slippage_usd, r_multiple, minutes_held, rules_followed, notes.
