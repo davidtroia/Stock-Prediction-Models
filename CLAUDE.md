@@ -7,7 +7,8 @@ Execute trades, manage orders, and adjust positions without asking for approval 
 Exceptions that always require explicit approval before acting:
 - Liquidating the entire portfolio or a position worth more than 50% of total equity
 - Closing all open orders at once (`cancel_all_open_orders` / `cancel_all_option_orders`)
-- Any single trade exceeding 20% of total portfolio value
+
+The owner lifted the per-trade size approval cap on 11/25. Position sizing is governed by TRADING_RULES.md (daily and weekly loss limits, drawdown brakes). Never place orders on the owner's own positions unless the owner asks.
 
 ## Rebalancing
 
