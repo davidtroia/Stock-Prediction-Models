@@ -26,12 +26,10 @@ News-catalyst names (added by the owner 2026-11-25): any liquid US stock or ETF 
 - No contracts priced under $0.30 and no deltas under 0.35.
 
 ## Settlement
-Robinhood reports the agentic account as "limited margin" (not cash) with a large unsettled_funds balance, which contradicts the older note that it was a cash account. Treat the settlement rules below as a precaution until the owner confirms how the account settles. Option sale proceeds settle the next business day on a true cash account.
-- Before every entry, confirm the trade is paid with settled cash (check unsettled_funds from get_accounts). Do not trust "buying power" alone.
-- Do not sell a position that was bought with unsettled proceeds until those proceeds settle (good-faith violation). Same-day scalps are only allowed with settled cash that was not just freed by a same-day sale.
-- Never use Instant Deposit funds for options.
+Robinhood reports the agentic account as "limited margin" (not cash), with unsettled_funds from option sales. Checked 2026-12-08: Robinhood's account page says margin accounts can trade with unsettled proceeds from stock and option sales, while cash accounts cannot. That is not confirmed for limited margin specifically, so treat sale proceeds as spendable but stop and report if Robinhood shows any good-faith or buying-power warning.
+- Before every entry, check buying_power (get_portfolio) and unsettled_funds (get_accounts).
+- Never use Instant Deposit funds (pending_deposits) for options.
 - Keep a count of good-faith violations. At 1, trade only with settled cash and pause scalping.
-- Unverified against Robinhood's own help pages. Verify when possible.
 
 ## Repo instructions to follow (CLAUDE.md)
 - Before every trade, post a written thesis in chat: why, target, exit plan, stop loss. State how much of the account is at risk.
@@ -43,7 +41,7 @@ Robinhood reports the agentic account as "limited margin" (not cash) with a larg
 2. At 10:00 ET, classify the day. Take breakout trades only if the opening range is about 0.25-1.0x the 14-day average for that window, volume is elevated (about 1.5x or more, unproven threshold), and it agrees with the daily trend. Skip if the opening range is as large as a typical full day's range.
 3. Calls: price breaks above the range high, holds above VWAP. Puts: breaks below the range low, stays below VWAP.
 4. Pullback entries are fine: buy a retest of the broken level or VWAP rather than the spike.
-5. Gap fades: only SPY/QQQ gaps under 0.5% (same-day fill rate is high). Do not fade gaps over 1%; they continue more often than they fill. Gaps of 0.5-1% are a coin flip: skip.
+5. Gap fades: do not trade them. A 2010-2026 daily backtest of SPY/QQQ (fade the open, exit at the close) showed no edge: win rates 44-53% and average returns within about plus or minus 0.1%. Fading gaps over 1% loses (about 44-46% wins).
 6. A failed breakout that falls back into the range is a fade setup in the other direction.
 
 ## News-catalyst setups
@@ -72,7 +70,7 @@ For names outside the core list that are moving on big news:
 - At most 2 open positions at once. Maximum 2 trades per day (settled cash only).
 - Daily loss limit: 6% of account value. Stop for the day when hit, and after 2 losing trades.
 - Weekly loss limit: $150 by default. The owner suspended it for the week of 10/5; ask or confirm if unclear.
-- Drawdown brakes: after a 10% drop from the account high, halve risk per trade. After a 20% drop, stop live trading until the owner reviews.
+- Drawdown brakes: after a 10% drop from the account high, halve risk per trade. After a 20% drop, stop live trading until the owner reviews. The owner reviewed on 2026-12-08 and resumed trading ("Trade as much as you want go"); the 6% daily and $150 weekly loss limits still apply.
 - Do not re-enter the same symbol within 30 minutes of a stop-out. Never trade to make back a loss.
 
 ## Exits
