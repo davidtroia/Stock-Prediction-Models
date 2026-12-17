@@ -70,7 +70,7 @@ For names outside the core list that are moving on big news:
 - At most 2 open positions at once. Maximum 2 trades per day (settled cash only).
 - Daily loss limit: 6% of account value. Stop for the day when hit, and after 2 losing trades.
 - Weekly loss limit: $150 by default. The owner suspended it for the week of 10/5; ask or confirm if unclear.
-- Drawdown brakes: after a 10% drop from the account high, halve risk per trade. After a 20% drop, stop live trading until the owner reviews. The owner reviewed on 2026-12-08 and resumed trading ("Trade as much as you want go"); the 6% daily and $150 weekly loss limits still apply.
+- Drawdown brakes: after a 10% drop from the account high, halve risk per trade. After a 20% drop, stop live trading until the owner reviews. The owner reviewed on 2026-12-08 and resumed trading ("Trade as much as you want go"); the 6% daily and $150 weekly loss limits still apply. I paused my own live entries 2026-12-15 to 2026-12-17 while the owner's own trades drew the account down hard. On 2026-12-17 the owner said "Take over and trade it", so live trading is resumed. The 11:00 CT entry cutoff, 4+ DTE rule, entry checklist and loss limits all still apply. Any position the owner opens stays theirs.
 - Do not re-enter the same symbol within 30 minutes of a stop-out. Never trade to make back a loss.
 
 ## Exits
